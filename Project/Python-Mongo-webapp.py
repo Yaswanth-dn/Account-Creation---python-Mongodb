@@ -1,11 +1,12 @@
 from flask import Flask, request, render_template_string
 from pymongo import MongoClient
 import bcrypt
+import os
 
 app = Flask(__name__)
 
 # MongoDB connection
-client = MongoClient("mongodb://localhost:27017/")
+client = MongoClient(os.environ.get("MONGO_URL"))
 db = client["user_database"]
 users = db["users"]
 
@@ -145,4 +146,4 @@ def signup():
     return render_template_string(html)
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host="0.0.0.0",port=5000,debug=True)
